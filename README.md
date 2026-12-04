@@ -1,6 +1,8 @@
 # SmartVision Team | B.Tech CSE AIML
 Extract this entire folder, then double-click START.bat on the presentation laptop. The first run installs Flask and OpenCV into the project's virtual environment. Keep the terminal open and use the browser tab it opens. The launcher picks a free port.
 
+[PROJECT LIVE LINK](https://principles-arabic-stickers-latino.trycloudflare.com/)
+
 ## First launch
 Choose First visit? Set up staff accounts. Set the admin password, teacher password and common initial password for the three demo student logins. The staff usernames are admin and teacher.
 

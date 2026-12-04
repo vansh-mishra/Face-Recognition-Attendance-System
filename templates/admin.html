@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block body %}
+<div class="heading"><div class="eyebrow">Administrator</div><h1>Student enrollment</h1></div>
+<div class="panelgrid">
+<section class="card"><h2>Register Student</h2><form method="post">
+<input type="hidden" name="token" value="{{session.token}}">
+<label>Full name<input name="name" maxlength="100" required></label>
+<label>Student ID<input name="roll" maxlength="100" required></label>
+<label>Course<select disabled><option>B.Tech CSE AIML</option></select></label>
+<label>Section<select name="section">{% for section in sections %}<option value="{{section}}" {{'selected' if section==selected_section}}>{{section}}</option>{% endfor %}</select></label>
+<label>Student password<input name="password" type="password" minlength="8" required></label>
+<button>Register student</button></form></section>
+<section class="card"><h2>Enroll Face Photo</h2>
+<form method="get" class="search-form"><label>Find student by ID<input name="search" value="{{search}}" placeholder="Enter student ID" required></label><button class="quiet">Search student</button></form>
+<form method="get"><label>Section<select name="section" onchange="this.form.submit()">{% for section in sections %}<option value="{{section}}" {{'selected' if section==selected_section}}>{{section}}</option>{% endfor %}</select></label></form>
+<p><strong>{{student_count}}</strong> student(s) in section {{selected_section}}</p>
+{% if students %}<form method="get"><input type="hidden" name="section" value="{{selected_section}}"><label>Student in {{selected_section}}<select name="student" onchange="this.form.submit()">{% for student in students %}<option value="{{student.id}}" {{'selected' if active and active.id==student.id}}>{{student.name}} · ID {{student.roll}}</option>{% endfor %}</select></label></form>{% endif %}
+{% if active %}
+<p>{{active.course}} · <strong id="saved-count">{{active.photos}}</strong> saved face samples</p>
+<p>Start once, look toward the webcam and turn slightly. Ten clear samples are saved automatically.</p>
+{% set mode='capture' %}{% include 'camera.html' %}
+{% else %}<p>No students are registered in this section yet.</p>{% endif %}
+</section></div>{% endblock %}
